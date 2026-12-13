@@ -38,7 +38,7 @@ interface Spec {
     | undefined;
 }
 
-let guideVersion = "2.3.2";
+let guideVersion = "2.4.0";
 
 // ── spec ─────────────────────────────────────────────────────────────────────
 

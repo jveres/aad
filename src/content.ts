@@ -34,7 +34,7 @@ export const TREE: readonly TreeNode[] = [
     name: "AGENTS.md",
     depth: 1,
     purpose:
-      "Starting instructions for agents: startup process, sources (including wiki/schemas/README.md and wiki/schemas/task.schema.md), index-first search, and targeted schema loading.",
+      "Starting instructions for agents: startup process, read-only upstream AAD sources (`wiki/aad.md`, `wiki/schemas/`), index-first search, and targeted schema loading.",
     source: "Agent entry point (§9)",
   },
   {
@@ -81,14 +81,14 @@ export const TREE: readonly TreeNode[] = [
     name: "aad.md",
     depth: 2,
     purpose:
-      "Accepted working process, record lifecycle, approvals, and publication procedures. The only versioned document.",
+      "Accepted working process, record lifecycle, approvals, and publication procedures. Upstream reference (do not edit locally for project rules); the only versioned document.",
     source: "Working process, record lifecycle, approvals, and publication procedures",
   },
   {
     name: "schemas/",
     depth: 2,
     purpose:
-      "Record-structure schemas and their collection index (wiki/schemas/README.md). Load the applicable schema when creating or structurally checking a record.",
+      "Upstream record-structure schemas and their collection index (wiki/schemas/README.md). Load the applicable schema when creating or structurally checking a record.",
     source: "Schema collection index",
   },
   {
@@ -137,7 +137,7 @@ export const TREE: readonly TreeNode[] = [
     name: "engineering.md",
     depth: 2,
     purpose:
-      "Setup, commands, quality policy, approvals, approved tools, baseline, trusted checks and schemas, and publication method.",
+      "Project procedures, checklists, setup, commands, quality policy, pre-implementation design threshold, approvals, approved tools, baseline, upstream AAD pin, trusted checks, and publication method.",
     source: "Development and operational procedures",
   },
   {
@@ -164,7 +164,7 @@ export const TREE: readonly TreeNode[] = [
     name: "proposals/",
     depth: 2,
     purpose:
-      "Proposed process changes and their review outcomes. Current rules stay in their accepted sources.",
+      "Proposed process or behavior changes and their review outcomes. Current rules stay in their accepted sources.",
   },
   {
     name: "sources/",
@@ -229,10 +229,10 @@ export const ACTIVITIES: readonly Activity[] = [
       "Read the relevant requirements, decisions, code, and tests.",
       "If an approved skill fits the task, use it.",
       "If necessary, create a private detailed plan.",
+      "Before coding changes to module boundaries, public interfaces, or a significant design choice, record proposed boundaries and interfaces or a `proposed` ADR (`wiki/schemas/decision.schema.md`) and get required review.",
       "Make the change within the agreed scope.",
       "Do the required tests and the code analysis.",
       "Update the affected documents and affected wiki indexes.",
-      "For a significant choice, create an ADR with status `proposed` following `wiki/schemas/decision.schema.md`.",
       "Prepare implementation commits and separate routine task commits.",
       "Complete the audit before each push, then publish.",
     ],
@@ -312,7 +312,7 @@ export const STARTUP: readonly string[] = [
 ];
 
 export const ADOPTION: readonly string[] = [
-  "Add the guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently.",
+  "Add the guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.",
   "Create `AGENTS.md` and `wiki/README.md`, linking `wiki/schemas/README.md` and the project's knowledge collections.",
   "Document setup, checks, approvals, and completion rules.",
   "Define shared ID allocation for tasks and requirement contracts.",
@@ -472,6 +472,18 @@ export const CASES: readonly (readonly [string, string])[] = [
     "Work produces a reusable finding",
     "Record in its accepted source (requirements, engineering, or decision record) and link supporting evidence",
   ],
+  [
+    "Project adds a local procedure or audit checklist",
+    "Record it in `wiki/engineering.md` or a linked project guide; reject local edits to `wiki/aad.md`",
+  ],
+  [
+    "Implementation introduces a significant design choice or alters module boundaries",
+    "Record proposed boundaries, interfaces, or a `proposed` ADR and get required review before writing code",
+  ],
+  [
+    "Change modifies accepted requirement files without editing `wiki/tasks/`",
+    "Run required requirement ID and reference checks and semantic review",
+  ],
 ];
 
 export const WORKING_REFERENCE: readonly (readonly [string, string, string, string])[] = [
@@ -522,7 +534,7 @@ export const WORKING_REFERENCE: readonly (readonly [string, string, string, stri
 export const SAMPLE_TASK = `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.3.2
+aad_version: 2.4.0
 ---
 
 ## Goal

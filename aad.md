@@ -1,5 +1,5 @@
 ---
-version: 2.3.2
+version: 2.4.0
 ---
 
 # AAD: Agent-Assisted Development
@@ -89,8 +89,8 @@ The paths in angle brackets represent existing project files. If existing paths 
 |---|---|
 | `AGENTS.md` | Starting instructions for agents |
 | `wiki/README.md` | Index of shared knowledge |
-| `wiki/aad.md` | Accepted working process |
-| `wiki/schemas/` | Record-structure schemas and their collection index (`wiki/schemas/README.md`) |
+| `wiki/aad.md` | Accepted working process (upstream reference; do not edit locally for project rules) |
+| `wiki/schemas/` | Upstream record-structure schemas and their collection index (`wiki/schemas/README.md`) |
 | `wiki/requirements.md` | Accepted behavior and quality requirements |
 | `wiki/requirements/` | Optional detailed behavior specifications |
 | `wiki/architecture.md` | System boundaries and technology roles |
@@ -98,7 +98,7 @@ The paths in angle brackets represent existing project files. If existing paths 
 | `wiki/decisions/` | Significant choices and their reasons |
 | `wiki/experiments/` | Exploration findings, trials, prototypes, and their evidence |
 | `wiki/checkpoints/` | Current-state summaries, measurements, and recovery maps for checkpointed material |
-| `wiki/proposals/` | Proposed process changes and their review outcomes |
+| `wiki/proposals/` | Proposed process or behavior changes and their review outcomes |
 | `wiki/sources/` | Source ledgers, provenance, and references to original evidence |
 | `wiki/tasks/` | Goals, progress, and next actions |
 
@@ -603,8 +603,9 @@ paths to reject a rename. The trigger depends on the actual change, not the bran
 name, pull-request label, or selected workflow. Apply the checks to every
 permitted publication path, including an authorized bypass.
 
-A change to accepted requirements also needs review of its meaning, whatever
-other files it changes. Classify a change that adds, removes, or alters a
+Every proposed merge that changes accepted requirement files must also run
+required ID and reference checks and semantic review, even when it changes no
+files under `wiki/tasks/`. Classify a change that adds, removes, or alters a
 behavior or quality obligation as approval-sensitive under
 [Behavior Requirements](#behavior-requirements). Classify a wording correction
 that keeps the meaning as routine. Classify a new or revised contract that fails
@@ -803,10 +804,16 @@ Implementation changes the system to meet the task goal.
 1. Read the relevant requirements, decisions, code, and tests.
 2. If an approved skill fits the task, use it.
 3. If necessary, create a private detailed plan.
-4. Make the change within the agreed scope.
-5. Do the required tests and the code analysis.
-6. Update the affected documents.
-7. If a significant choice needs approval, create an ADR with the status `proposed`.
+4. Before you write code for a change that introduces or alters module
+   boundaries, public interfaces, or a significant design choice, record the
+   proposed boundaries and interfaces, or create an ADR with the status
+   `proposed`, and get the required review or approval. Scale the detail to the
+   risk of the change. Local changes within existing boundaries do not require
+   a design proposal. Engineering guidance defines the project threshold for
+   this check.
+5. Make the change within the agreed scope.
+6. Do the required tests and the code analysis.
+7. Update the affected documents.
 8. Prepare implementation commits and any separate routine task commits.
    Follow [Task Publication](#task-publication) and the update points in
    [Continue Work](#continue-work).
@@ -1146,6 +1153,15 @@ Document their purpose, setup, and access limits in `wiki/engineering.md`. Enfor
 
 Only `wiki/aad.md` needs an AAD version number.
 
+In an adopting repository, `wiki/aad.md` and `wiki/schemas/` are
+upstream-managed reference files. Do not modify them locally to add project
+procedures, checklists, coding standards, or local policies. Record
+project-specific rules and procedures in `wiki/engineering.md` or linked
+project documents. Update `wiki/aad.md` and `wiki/schemas/` only when adopting
+a reviewed upstream release. Enforce this boundary outside instruction files
+where tools permit it, such as with agent edit restrictions, repository hooks,
+or CI checks against the pinned upstream revision.
+
 Use `MAJOR.MINOR.PATCH`. Select the increment by the compatibility impact of
 the change, not only by whether it contains a new obligation.
 
@@ -1260,11 +1276,11 @@ Adapt this template to the paths of the project:
 ## Sources
 
 - Knowledge index: `wiki/README.md`
-- Working process: `wiki/aad.md`
-- Record schemas: [wiki/schemas/README.md](wiki/schemas/README.md) (task schema: [wiki/schemas/task.schema.md](wiki/schemas/task.schema.md))
+- Working process (read-only upstream AAD; do not edit locally): `wiki/aad.md`
+- Record schemas (read-only upstream AAD): `wiki/schemas/README.md` (task schema: `wiki/schemas/task.schema.md`)
 - Accepted behavior: `wiki/requirements.md` or its established equivalent
 - System structure: `wiki/architecture.md`
-- Procedures and approvals: `wiki/engineering.md`
+- Project procedures, checklists, and approvals: `wiki/engineering.md`
 - Decisions: `wiki/decisions/`
 - Experiments: `wiki/experiments/`
 - Tasks: `wiki/tasks/`
@@ -1273,11 +1289,13 @@ Adapt this template to the paths of the project:
 
 - Use existing scripts and suitable approved skills.
 - Use native tools for private notes and plans.
+- Do not edit `wiki/aad.md` or `wiki/schemas/` for project rules; record
+  project procedures, checklists, and policies in `wiki/engineering.md`.
 - Before creating a knowledge document, read `wiki/README.md`, any relevant
   collection index, and search relevant repository files; update an existing
   accepted source when it already serves the purpose.
-- Load the applicable schema in [wiki/schemas/README.md](wiki/schemas/README.md)
-  when creating or structurally checking a task, exploration, or decision record.
+- Load the applicable schema in `wiki/schemas/README.md` when creating or
+  structurally checking a task, exploration, or decision record.
 - Match the request to a task's goal before editing that task. Startup tasks
   are not default records for new work.
 - Store standalone exploration evidence in the directory named by engineering
@@ -1388,7 +1406,7 @@ Tool output alone is not proof of compliance.
 
 Start with one small task.
 
-1. Add this guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently.
+1. Add this guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.
 2. Create `AGENTS.md` and `wiki/README.md`, linking `wiki/schemas/README.md` and the project's knowledge collections.
 3. Document setup, checks, approvals, and completion rules.
 4. Define shared ID allocation for tasks and requirement contracts.
@@ -1413,11 +1431,16 @@ A template with unresolved placeholders does not establish conformance.
 
 ## Shared work
 - Accepted baseline: <repository/default branch or local-only branch and limits>
+- Upstream AAD pin and protection: <adopted upstream version or revision, sync method, and edit-protection controls>
+- Task retrieval: <how workers retrieve current task files from the accepted baseline>
+- Exploration records: <directory for shared exploration records, such as wiki/experiments/>
 - Shared ID allocation: <shared allocator for tasks, requirement contracts, and records>
-- Publication: <combined and task-only paths, with separate task commits>
+- Publication: <combined and task-only paths, separate task commits, and routine publication delay>
 
 ## Review and publication
+- Pre-implementation design threshold: <when proposed interfaces, boundaries, or ADRs need review before coding>
 - Semantic reviewers and evidence: <eligible workers and record location>
+- Same-worker review criteria: <when same-worker review is sufficient>
 - Approval authority and required gates: <roles and permissions>
 - Pending-review limit: <count and scope; default one per project>
 - Explicit review deferrals: <approval, reason, and return condition in task State>
@@ -1433,6 +1456,7 @@ A template with unresolved placeholders does not establish conformance.
 - Checkpoint assessment: <triggers, measurements, IDs, and recovery commands>
 - Sensitive actions: <approval rules and access limits>
 - Approved skills: <source, revision, scope, and setup>
+- Authorized live tools: <purpose, setup, and enforced access limits>
 - Language standard: <selected ASD-STE100 issue and validation limits>
 - Adoption gaps: <missing controls and limits on use>
 ```
@@ -1486,19 +1510,28 @@ Test against current shared state with identifiable candidate revisions.
 | New or revised requirement contract lacks a valid, unique ID or declared prefix | Reject in checks; preserve unchanged legacy IDs until a separately scoped audit |
 | Audit finds implementation differs from an accepted requirement | Treat code as observed behavior only; require behavior-change approval to change the requirement, or retain the conflict for a decision |
 | Work produces a reusable finding | Record in its accepted source (requirements, engineering, or decision record) and link supporting evidence |
+| Project adds a local procedure or audit checklist | Record it in `wiki/engineering.md` or a linked project guide; reject local edits to `wiki/aad.md` |
+| Implementation introduces a significant design choice or alters module boundaries | Record proposed boundaries, interfaces, or a `proposed` ADR and get required review before writing code |
+| Change modifies accepted requirement files without editing `wiki/tasks/` | Run required requirement ID and reference checks and semantic review |
 
 Add documents and tools when repeated work shows a need.
 
 ## Latest Change
 
-2.3.2
+2.4.0
 
-- Align the adoption checklist, minimal `engineering.md` outline, `AGENTS.md`
-  template, and decision cases with the requirement contract ID, reusable-finding
-  placement, and audit obligations from 2.3.1.
-- Clarify that a new or revised requirement contract failing required ID or
-  reference checks is classified as `invalid` until corrected.
-- Add missing Working Reference section links, align ASD-STE100 wording, and
-  synchronize record schema examples and relative-link wording.
+- Require upstream-reference protection in adopting repositories: keep
+  `wiki/aad.md` and `wiki/schemas/` read-only for local project rules, record
+  project procedures and checklists in `wiki/engineering.md`, and update
+  `AGENTS.md`, Section 8, and the adoption checklist and decision cases.
+- Move significant design choices (`proposed` ADRs) and risk-scaled interface
+  and module-boundary proposals before coding in `Implementation`.
+- Clarify that requirement ID, reference, and semantic-review checks trigger on
+  accepted requirement changes even when no files under `wiki/tasks/` change.
+- Align `wiki/proposals/` scope with behavior proposals, complete the minimal
+  `engineering.md` outline with missing required placeholders (exploration
+  directory, task retrieval, routine delay, same-worker review, live tools,
+  design threshold, and upstream AAD pin), and normalize `AGENTS.md` path
+  formatting.
 
 No record format, lifecycle, approval authority, or publication rule changed.

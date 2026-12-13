@@ -54,11 +54,11 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 ## Sources
 
 - Knowledge index: \`wiki/README.md\`
-- Working process: \`wiki/aad.md\`
-- Record schemas: [wiki/schemas/README.md](wiki/schemas/README.md) (task schema: [wiki/schemas/task.schema.md](wiki/schemas/task.schema.md))
+- Working process (read-only upstream AAD; do not edit locally): \`wiki/aad.md\`
+- Record schemas (read-only upstream AAD): \`wiki/schemas/README.md\` (task schema: \`wiki/schemas/task.schema.md\`)
 - Accepted behavior: \`wiki/requirements.md\` or its established equivalent
 - System structure: \`wiki/architecture.md\`
-- Procedures and approvals: \`wiki/engineering.md\`
+- Project procedures, checklists, and approvals: \`wiki/engineering.md\`
 - Decisions: \`wiki/decisions/\`
 - Experiments: \`wiki/experiments/\`
 - Tasks: \`wiki/tasks/\`
@@ -67,11 +67,13 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 
 - Use existing scripts and suitable approved skills.
 - Use native tools for private notes and plans.
+- Do not edit \`wiki/aad.md\` or \`wiki/schemas/\` for project rules; record
+  project procedures, checklists, and policies in \`wiki/engineering.md\`.
 - Before creating a knowledge document, read \`wiki/README.md\`, any relevant
   collection index, and search relevant repository files; update an existing
   accepted source when it already serves the purpose.
-- Load the applicable schema in [wiki/schemas/README.md](wiki/schemas/README.md)
-  when creating or structurally checking a task, exploration, or decision record.
+- Load the applicable schema in \`wiki/schemas/README.md\` when creating or
+  structurally checking a task, exploration, or decision record.
 - Match the request to a task's goal before editing that task. Startup tasks
   are not default records for new work.
 - Store standalone exploration evidence in the directory named by engineering
@@ -213,7 +215,7 @@ jobs:
 
 Start with [AGENTS.md](../AGENTS.md). Read this index and search existing sources before creating a knowledge document.
 
-- [Working process](aad.md): AAD 2.3.2 rules, lifecycle, approvals, and publication
+- [Working process](aad.md): AAD 2.4.0 rules, lifecycle, approvals, and publication
 - [Record schemas](schemas/README.md): task, exploration, and decision record structures
 - [Requirements](requirements.md) and [behavior details](requirements/): accepted behavior and quality targets
 - [Architecture](architecture.md): system boundaries and technology roles
@@ -227,7 +229,7 @@ Start with [AGENTS.md](../AGENTS.md). Read this index and search existing source
     file: "wiki/aad.md",
     fromSpec: false,
     text: `---
-version: 2.3.2
+version: 2.4.0
 ---
 
 # AAD: Agent-Assisted Development
@@ -241,7 +243,7 @@ version: 2.3.2
 …
 ## Latest Change
 
-2.3.2
+2.4.0
 `,
   },
   "schemas/": {
@@ -367,7 +369,7 @@ example values and body text below are illustrative (\`wiki/tasks/T-014.md\`):
 ---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.3.2
+aad_version: 2.4.0
 ---
 
 ## Goal
@@ -563,7 +565,7 @@ Needs a migration for the index. Rollback drops the index.
 
 - Approval rules, recording rejection reasons, and linking replacements:
   [Decision Records](../aad.md#decision-records)
-- Creating a proposed ADR during implementation:
+- Creating a proposed ADR before writing code in implementation:
   [Implementation](../aad.md#implementation)
 - Document versioning and decision IDs:
   [Guide Version and Document Changes](../aad.md#8-guide-version-and-document-changes)
@@ -639,11 +641,16 @@ Reasons for these choices: [decisions](decisions/).
 
 ## Shared work
 - Accepted baseline: <repository/default branch or local-only branch and limits>
+- Upstream AAD pin and protection: <adopted upstream version or revision, sync method, and edit-protection controls>
+- Task retrieval: <how workers retrieve current task files from the accepted baseline>
+- Exploration records: <directory for shared exploration records, such as wiki/experiments/>
 - Shared ID allocation: <shared allocator for tasks, requirement contracts, and records>
-- Publication: <combined and task-only paths, with separate task commits>
+- Publication: <combined and task-only paths, separate task commits, and routine publication delay>
 
 ## Review and publication
+- Pre-implementation design threshold: <when proposed interfaces, boundaries, or ADRs need review before coding>
 - Semantic reviewers and evidence: <eligible workers and record location>
+- Same-worker review criteria: <when same-worker review is sufficient>
 - Approval authority and required gates: <roles and permissions>
 - Pending-review limit: <count and scope; default one per project>
 - Explicit review deferrals: <approval, reason, and return condition in task State>
@@ -659,6 +666,7 @@ Reasons for these choices: [decisions](decisions/).
 - Checkpoint assessment: <triggers, measurements, IDs, and recovery commands>
 - Sensitive actions: <approval rules and access limits>
 - Approved skills: <source, revision, scope, and setup>
+- Authorized live tools: <purpose, setup, and enforced access limits>
 - Language standard: <selected ASD-STE100 issue and validation limits>
 - Adoption gaps: <missing controls and limits on use>
 `,
@@ -779,7 +787,7 @@ The originals stay outside Git. Records cite the IDs, not copies.
     text: `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.3.2
+aad_version: 2.4.0
 ---
 
 ## Goal

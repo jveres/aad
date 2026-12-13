@@ -75,7 +75,7 @@ Needs a migration for the index. Rollback drops the index.
 
 - Approval rules, recording rejection reasons, and linking replacements:
   [Decision Records](../aad.md#decision-records)
-- Creating a proposed ADR during implementation:
+- Creating a proposed ADR before writing code in implementation:
   [Implementation](../aad.md#implementation)
 - Document versioning and decision IDs:
   [Guide Version and Document Changes](../aad.md#8-guide-version-and-document-changes)

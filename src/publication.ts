@@ -181,6 +181,7 @@ export function classifyCandidate(ids: readonly string[]): PublicationVerdict | 
   const touchesTasks = picked.some(
     (c) => c.kind === "task" || c.kind === "task-only" || c.kind === "dependency",
   );
+  const touchesRequirements = picked.some((c) => c.kind === "requirement");
   const taskOnly = picked.filter((c) => c.kind === "task-only");
   const other = picked.filter((c) => c.kind === "files" || c.kind === "requirement");
   const classes = picked.map((c) => c.classification);
@@ -193,6 +194,11 @@ export function classifyCandidate(ids: readonly string[]): PublicationVerdict | 
   if (touchesTasks) {
     steps.push(
       "Run trusted task checks and applicable schemas loaded from the current target branch revision.",
+    );
+  }
+  if (touchesRequirements) {
+    steps.push(
+      "Run required requirement ID and reference checks and semantic review (even when no files under wiki/tasks/ change).",
     );
   }
   steps.push("Do the audit before each push; record evidence and omitted checks.");

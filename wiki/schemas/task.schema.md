@@ -85,7 +85,7 @@ example values and body text below are illustrative (`wiki/tasks/T-014.md`):
 ---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.3.2
+aad_version: 2.4.0
 ---
 
 ## Goal
