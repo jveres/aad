@@ -39,6 +39,7 @@ for (const needle of [
   `spec-v${aad}-`,
   `(version ${aad})`,
   `/v${aad}/aad.md`,
+  `/v${aad}/wiki/aad/$f`,
   `/v${aad}/wiki/schemas/$f`,
   `aad_version: ${aad}`,
   `| [TypeScript](https://www.typescriptlang.org/) | ${tsVer}`,

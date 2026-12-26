@@ -6,7 +6,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { readAadVersion } from "./aad-version.js";
 
 const aad = readAadVersion();
-const spec = readFileSync(new URL("../aad.md", import.meta.url), "utf8");
+const partsDir = new URL("../wiki/aad/", import.meta.url);
+const spec = [
+  new URL("../aad.md", import.meta.url),
+  ...readdirSync(partsDir).map((name) => new URL(name, partsDir)),
+]
+  .map((url) => readFileSync(url, "utf8"))
+  .join("\n");
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 const schemasDir = new URL("../wiki/schemas/", import.meta.url);
 const schemaFiles = readdirSync(schemasDir)
@@ -42,7 +48,7 @@ for (const [i, rule] of CORE_RULES.entries()) {
   if (!readme.includes(line)) errors.push(`CORE_RULES[${i}] differs from README.md: ${line}`);
 }
 
-const specCasesSection = spec.split(/^### Adoption Decision Cases\s*$/m)[1] ?? "";
+const specCasesSection = spec.split(/^### Adoption Decision Cases\s*$/m).at(-1) ?? "";
 const specCases = [...specCasesSection.matchAll(/^\| ([^|]+) \| ([^|]+) \|$/gm)]
   .slice(1)
   .map((m) => [m[1].trim(), m[2].trim()]);

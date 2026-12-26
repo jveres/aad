@@ -6,7 +6,7 @@ and they do not by themselves establish that automated validators exist.
 
 Load the applicable schema when creating or structurally checking a record.
 Record lifecycle, approvals, and publication procedures remain in
-[`wiki/aad.md`](../aad.md) and project engineering guidance. Like other project
+[`wiki/aad.md`](../aad.md), its parts, and project engineering guidance. Like other project
 documents outside `wiki/aad.md`, schemas use Git history rather than separate
 version numbers.
 

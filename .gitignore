@@ -1,5 +1,6 @@
 node_modules/
 public/js/
 public/aad.md
+public/aad/
 public/schemas/
 .DS_Store

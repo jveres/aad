@@ -34,7 +34,7 @@ export const TREE: readonly TreeNode[] = [
     name: "AGENTS.md",
     depth: 1,
     purpose:
-      "Starting instructions for agents: startup process, read-only upstream AAD sources (`wiki/aad.md`, `wiki/schemas/`), index-first search, and targeted schema loading.",
+      "Starting instructions for agents: startup process, read-only upstream AAD sources (`wiki/aad.md`, `wiki/aad/`, `wiki/schemas/`), index-first search, and targeted schema loading.",
     source: "Agent entry point (§9)",
   },
   {
@@ -81,7 +81,14 @@ export const TREE: readonly TreeNode[] = [
     name: "aad.md",
     depth: 2,
     purpose:
-      "Accepted working process, record lifecycle, approvals, and publication procedures. Upstream reference (do not edit locally for project rules); the only versioned document.",
+      "The core of the accepted working process, record lifecycle, approvals, and publication procedures; each worker reads it in full. Upstream reference (do not edit locally for project rules); the only versioned document.",
+    source: "Working process, record lifecycle, approvals, and publication procedures",
+  },
+  {
+    name: "aad/",
+    depth: 2,
+    purpose:
+      "Parts of the working process: requirements, publication, activities, checkpoint, and adoption. Read a part in full before its activity. Upstream reference (do not edit locally for project rules).",
     source: "Working process, record lifecycle, approvals, and publication procedures",
   },
   {
@@ -304,15 +311,15 @@ export const STARTUP: readonly string[] = [
   "Read the `AGENTS.md` in the current checkout.",
   "Fetch the shared default branch, or read the declared local baseline and report that it is not shared.",
   "Read `AGENTS.md` from the accepted baseline and identify the guide revision.",
-  "Establish which guide revision this worker previously read. If unknown, read the full guide.",
+  "Establish which guide revision this worker previously read. If unknown, read the full core, and each part before its activity.",
   "Inspect shared tasks in `review` and resolve acceptance before unrelated implementation.",
-  "If the task records a newer version than the shared guide, read the full guide and record the conflict.",
+  "If the task records a newer version than the shared guide, read the full core and record the conflict.",
   "Read the startup reading set that `AGENTS.md` names, and the other current shared documents relevant to the work.",
   "When publishing a task update, record the guide version that you read and used.",
 ];
 
 export const ADOPTION: readonly string[] = [
-  "Add the guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.",
+  "Add the core as `wiki/aad.md` and its parts under `wiki/aad/`, and install the record schemas under `wiki/schemas/`. Reuse equivalent established project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.",
   "Create `AGENTS.md` and `wiki/README.md`, linking `wiki/schemas/README.md` and the project's knowledge collections.",
   "Document setup, checks, approvals, and completion rules.",
   "Define shared ID allocation for tasks and requirement contracts.",
@@ -331,11 +338,15 @@ export const ADOPTION: readonly string[] = [
 export const CASES: readonly (readonly [string, string])[] = [
   [
     "Fresh worker, task version matches current guide",
-    "Full guide read; the task field does not prove worker knowledge",
+    "Full core read, and each part before its activity; the task field does not prove worker knowledge",
+  ],
+  [
+    "Worker starts an activity whose part it has not read",
+    "Read the part in full first; the reminder in the core is not sufficient",
   ],
   [
     "Known reading baseline, patch change only",
-    "Examine the complete guide diff; read in full if that baseline is unavailable",
+    "Examine the complete diff of the core and of each needed part; read in full if that baseline is unavailable",
   ],
   [
     "Existing `in_progress` task changes to `done`",
@@ -474,7 +485,7 @@ export const CASES: readonly (readonly [string, string])[] = [
   ],
   [
     "Project adds a local procedure or audit checklist",
-    "Record it in `wiki/engineering.md` or a linked project guide; reject local edits to `wiki/aad.md`",
+    "Record it in `wiki/engineering.md` or a linked project guide; reject local edits to `wiki/aad.md` and `wiki/aad/`",
   ],
   [
     "Implementation introduces a significant design choice or alters module boundaries",
@@ -546,7 +557,7 @@ export const WORKING_REFERENCE: readonly (readonly [string, string, string, stri
 export const SAMPLE_TASK = `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.5.0
+aad_version: 2.6.0
 ---
 
 ## Goal
@@ -572,8 +583,8 @@ Test keyboard navigation.
 export function adoptPrompt(repo: string, version: string): string {
   return `Set up AAD (Agent-Assisted Development) ${version} in this project folder. The folder can be empty or an existing project.
 
-1. Download the guide and schemas: mkdir -p wiki/schemas && curl -fsSL https://raw.githubusercontent.com/${repo}/v${version}/aad.md -o wiki/aad.md && for f in README.md task.schema.md exploration.schema.md decision.schema.md; do curl -fsSL "https://raw.githubusercontent.com/${repo}/v${version}/wiki/schemas/$f" -o "wiki/schemas/$f"; done
-   If wiki/aad.md already exists, compare the versions and ask me before you replace it. Read the full guide. §13 Adoption is the checklist; §9 has the AGENTS.md template.
+1. Download the guide and schemas: mkdir -p wiki/aad wiki/schemas && curl -fsSL https://raw.githubusercontent.com/${repo}/v${version}/aad.md -o wiki/aad.md && for f in requirements.md publication.md activities.md checkpoint.md adoption.md; do curl -fsSL "https://raw.githubusercontent.com/${repo}/v${version}/wiki/aad/$f" -o "wiki/aad/$f"; done && for f in README.md task.schema.md exploration.schema.md decision.schema.md; do curl -fsSL "https://raw.githubusercontent.com/${repo}/v${version}/wiki/schemas/$f" -o "wiki/schemas/$f"; done
+   If wiki/aad.md already exists, compare the versions and ask me before you replace it. Read wiki/aad.md and wiki/aad/adoption.md in full, and each other part in wiki/aad/ before its activity. In adoption.md, §13 is the checklist and §9 has the AGENTS.md template.
 2. Examine the folder: Git repository, remote and default branch, README, AGENTS.md, CLAUDE.md and other agent instruction files, docs, build and test commands, CI. If there is no Git repository, ask me before you run git init. Do not overwrite or move existing files. Extend them, or link to existing equivalents.
 3. Create or extend AGENTS.md, wiki/README.md (linking wiki/schemas/README.md and the knowledge collections), and wiki/engineering.md. Make sure that CLAUDE.md contains the line @AGENTS.md. Fill in what you can find in the project. Ask me, in one short list with your recommended defaults, the decisions that only people can make: accepted baseline, shared ID allocation (tasks and requirement contracts), publication methods, reviewers, approval authority, sensitive actions, ASD-STE100 issue. Do not leave placeholders. Record each unresolved item under "Adoption gaps".
 4. Create other documents only when they have real content now. Ask me for one small, real first task and create it in wiki/tasks/ using wiki/schemas/task.schema.md.

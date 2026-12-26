@@ -22,6 +22,12 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 └── wiki/
     ├── README.md
     ├── aad.md
+    ├── aad/
+    │   ├── requirements.md
+    │   ├── publication.md
+    │   ├── activities.md
+    │   ├── checkpoint.md
+    │   └── adoption.md
     ├── schemas/
     │   ├── README.md
     │   ├── task.schema.md
@@ -46,9 +52,9 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 
 ## Start
 
-1. Do the startup process in \`wiki/aad.md\`.
+1. Do the startup process in \`wiki/aad.md\`. Read that core in full.
 2. Use its [Working Reference](wiki/aad.md#working-reference) to find the
-   applicable activity and publication rules.
+   applicable rules and the part in \`wiki/aad/\` to read before each activity.
 3. Read the startup reading set: <documents, and the named sections of long
    documents>. Read other sections when the work touches their subject.
 4. Examine the relevant code, tests, and evidence.
@@ -56,7 +62,7 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 ## Sources
 
 - Knowledge index: \`wiki/README.md\`
-- Working process (read-only upstream AAD; do not edit locally): \`wiki/aad.md\`
+- Working process (read-only upstream AAD; do not edit locally): \`wiki/aad.md\`, with its parts in \`wiki/aad/\`
 - Record schemas (read-only upstream AAD): \`wiki/schemas/README.md\` (task schema: \`wiki/schemas/task.schema.md\`)
 - Accepted behavior: \`wiki/requirements.md\` or its established equivalent
 - System structure: \`wiki/architecture.md\`
@@ -69,7 +75,7 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 
 - Use existing scripts and suitable approved skills.
 - Use native tools for private notes and plans.
-- Do not edit \`wiki/aad.md\` or \`wiki/schemas/\` for project rules; record
+- Do not edit \`wiki/aad.md\`, \`wiki/aad/\`, or \`wiki/schemas/\` for project rules; record
   project procedures, checklists, and policies in \`wiki/engineering.md\`.
 - Before creating a knowledge document, read \`wiki/README.md\`, any relevant
   collection index, and search relevant repository files; update an existing
@@ -190,6 +196,12 @@ jobs:
     text: `wiki/
 ├── README.md
 ├── aad.md
+├── aad/
+│   ├── requirements.md
+│   ├── publication.md
+│   ├── activities.md
+│   ├── checkpoint.md
+│   └── adoption.md
 ├── schemas/
 │   ├── README.md
 │   ├── task.schema.md
@@ -217,7 +229,7 @@ jobs:
 
 Start with [AGENTS.md](../AGENTS.md). Read this index and search existing sources before creating a knowledge document.
 
-- [Working process](aad.md): AAD 2.5.0 rules, lifecycle, approvals, and publication
+- [Working process](aad.md): AAD 2.6.0 rules, lifecycle, approvals, and publication
 - [Record schemas](schemas/README.md): task, exploration, and decision record structures
 - [Requirements](requirements.md) and [behavior details](requirements/): accepted behavior and quality targets
 - [Architecture](architecture.md): system boundaries and technology roles
@@ -231,7 +243,7 @@ Start with [AGENTS.md](../AGENTS.md). Read this index and search existing source
     file: "wiki/aad.md",
     fromSpec: false,
     text: `---
-version: 2.5.0
+version: 2.6.0
 ---
 
 # AAD: Agent-Assisted Development
@@ -245,7 +257,18 @@ version: 2.5.0
 …
 ## Latest Change
 
-2.5.0
+2.6.0
+`,
+  },
+  "aad/": {
+    file: "wiki/aad/",
+    fromSpec: false,
+    text: `aad/
+├── requirements.md    # change, propose, or audit accepted requirements
+├── publication.md     # publish task or requirement changes, select checks
+├── activities.md      # discovery, exploration, review, delivery, operation
+├── checkpoint.md      # assess or do a project checkpoint
+└── adoption.md        # adopt, update, change, or release AAD
 `,
   },
   "schemas/": {
@@ -260,7 +283,7 @@ and they do not by themselves establish that automated validators exist.
 
 Load the applicable schema when creating or structurally checking a record.
 Record lifecycle, approvals, and publication procedures remain in
-[\`wiki/aad.md\`](../aad.md) and project engineering guidance. Like other project
+[\`wiki/aad.md\`](../aad.md), its parts, and project engineering guidance. Like other project
 documents outside \`wiki/aad.md\`, schemas use Git history rather than separate
 version numbers.
 
@@ -371,7 +394,7 @@ example values and body text below are illustrative (\`wiki/tasks/T-014.md\`):
 ---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.5.0
+aad_version: 2.6.0
 ---
 
 ## Goal
@@ -790,7 +813,7 @@ The originals stay outside Git. Records cite the IDs, not copies.
     text: `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.5.0
+aad_version: 2.6.0
 ---
 
 ## Goal

@@ -44,23 +44,29 @@ export function readingRule(input: ReadingInput): ReadingVerdict {
     return {
       action: "full",
       reason:
-        "No known reading baseline. Read the full guide. A task's aad_version does not prove what this worker read.",
+        "No known reading baseline. Read the full core, and each part before its activity. A task's aad_version does not prove what this worker read.",
     };
   }
   const [kM, km, kp] = parts(known);
   const [cM, cm, cp] = parts(current);
   if (kM !== cM || km !== cm) {
-    return { action: "full", reason: "The major or minor version changed. Read the full guide." };
+    return {
+      action: "full",
+      reason:
+        "The major or minor version changed. Read the full core, and each part before its activity.",
+    };
   }
   if (kp !== cp) {
     return diffAvailable
       ? {
           action: "diff",
-          reason: "Only the patch changed. Examine all guide changes between the revisions.",
+          reason:
+            "Only the patch changed. Examine all changes to the core and to each needed part.",
         }
       : {
           action: "full",
-          reason: "Patch change, but the complete diff is unavailable. Read the full guide.",
+          reason:
+            "Patch change, but the complete diff is unavailable. Read the full core, and each part before its activity.",
         };
   }
   if (contentChanged) {
@@ -68,7 +74,8 @@ export function readingRule(input: ReadingInput): ReadingVerdict {
       ? { action: "content-diff", reason: "Same version, different content. Examine that diff." }
       : {
           action: "full",
-          reason: "Content differs and the diff is unavailable. Read the full guide.",
+          reason:
+            "Content differs and the diff is unavailable. Read the full core, and each part before its activity.",
         };
   }
   return {

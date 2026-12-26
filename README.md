@@ -1,6 +1,6 @@
 # AAD: Agent-Assisted Development
 
-[![spec](https://img.shields.io/badge/spec-v2.5.0-c6f26a?labelColor=0c0e0f)](aad.md)
+[![spec](https://img.shields.io/badge/spec-v2.6.0-c6f26a?labelColor=0c0e0f)](aad.md)
 [![pages](https://github.com/jveres/aad/actions/workflows/pages.yml/badge.svg)](https://github.com/jveres/aad/actions/workflows/pages.yml)
 
 AAD is a working process for software projects where **people and AI agents
@@ -10,7 +10,7 @@ A *worker* is a person or an agent. Each worker must be able to find the rules,
 understand the task, and continue the work **without earlier conversations**.
 People remain responsible for project policies, access, and approval decisions.
 
-- **Spec:** [`aad.md`](aad.md) (version 2.5.0) and record schemas in [`wiki/schemas/`](wiki/schemas/README.md). These are the accepted sources (relative links between them target their installed layout under `wiki/` and `public/`). The README and the site summarize them.
+- **Spec:** [`aad.md`](aad.md) (version 2.6.0) its parts in `wiki/aad/`, and record schemas in [`wiki/schemas/`](wiki/schemas/README.md). These are the accepted sources (relative links between them target their installed layout under `wiki/` and `public/`). The README and the site summarize them.
 - **Site:** <https://jveres.github.io/aad/>. An interactive introduction with a state machine, a task linter, and a publication classifier.
 
 ---
@@ -40,10 +40,10 @@ Open an agent in the project folder and paste this prompt. The folder can be
 empty or an existing project. You do not need to download anything first.
 
 ```text
-Set up AAD (Agent-Assisted Development) 2.5.0 in this project folder. The folder can be empty or an existing project.
+Set up AAD (Agent-Assisted Development) 2.6.0 in this project folder. The folder can be empty or an existing project.
 
-1. Download the guide and schemas: mkdir -p wiki/schemas && curl -fsSL https://raw.githubusercontent.com/jveres/aad/v2.5.0/aad.md -o wiki/aad.md && for f in README.md task.schema.md exploration.schema.md decision.schema.md; do curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.5.0/wiki/schemas/$f" -o "wiki/schemas/$f"; done
-   If wiki/aad.md already exists, compare the versions and ask me before you replace it. Read the full guide. §13 Adoption is the checklist; §9 has the AGENTS.md template.
+1. Download the guide and schemas: mkdir -p wiki/aad wiki/schemas && curl -fsSL https://raw.githubusercontent.com/jveres/aad/v2.6.0/aad.md -o wiki/aad.md && for f in requirements.md publication.md activities.md checkpoint.md adoption.md; do curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.6.0/wiki/aad/$f" -o "wiki/aad/$f"; done && for f in README.md task.schema.md exploration.schema.md decision.schema.md; do curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.6.0/wiki/schemas/$f" -o "wiki/schemas/$f"; done
+   If wiki/aad.md already exists, compare the versions and ask me before you replace it. Read wiki/aad.md and wiki/aad/adoption.md in full, and each other part in wiki/aad/ before its activity. In adoption.md, §13 is the checklist and §9 has the AGENTS.md template.
 2. Examine the folder: Git repository, remote and default branch, README, AGENTS.md, CLAUDE.md and other agent instruction files, docs, build and test commands, CI. If there is no Git repository, ask me before you run git init. Do not overwrite or move existing files. Extend them, or link to existing equivalents.
 3. Create or extend AGENTS.md, wiki/README.md (linking wiki/schemas/README.md and the knowledge collections), and wiki/engineering.md. Make sure that CLAUDE.md contains the line @AGENTS.md. Fill in what you can find in the project. Ask me, in one short list with your recommended defaults, the decisions that only people can make: accepted baseline, shared ID allocation (tasks and requirement contracts), publication methods, reviewers, approval authority, sensitive actions, ASD-STE100 issue. Do not leave placeholders. Record each unresolved item under "Adoption gaps".
 4. Create other documents only when they have real content now. Ask me for one small, real first task and create it in wiki/tasks/ using wiki/schemas/task.schema.md.
@@ -58,17 +58,20 @@ To get only the guide and schemas, without the agent setup, download a pinned
 copy. The tag matches the AAD version:
 
 ```sh
-mkdir -p wiki/schemas wiki/tasks && \
-  curl -fsSL https://raw.githubusercontent.com/jveres/aad/v2.5.0/aad.md -o wiki/aad.md && \
+mkdir -p wiki/aad wiki/schemas wiki/tasks && \
+  curl -fsSL https://raw.githubusercontent.com/jveres/aad/v2.6.0/aad.md -o wiki/aad.md && \
+  for f in requirements.md publication.md activities.md checkpoint.md adoption.md; do \
+    curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.6.0/wiki/aad/$f" -o "wiki/aad/$f"; \
+  done && \
   for f in README.md task.schema.md exploration.schema.md decision.schema.md; do \
-    curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.5.0/wiki/schemas/$f" -o "wiki/schemas/$f"; \
+    curl -fsSL "https://raw.githubusercontent.com/jveres/aad/v2.6.0/wiki/schemas/$f" -o "wiki/schemas/$f"; \
   done
 ```
 
-The adoption steps in [`aad.md` §13](aad.md#13-adoption):
+The adoption steps in [`adoption.md` §13](wiki/aad/adoption.md#13-adoption):
 
-1. Add the guide as `wiki/aad.md` and install the record schemas under `wiki/schemas/`. Reuse equivalent project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.
-2. Create `AGENTS.md` (template in [§9](aad.md#9-agent-entry-point)) and `wiki/README.md`, linking `wiki/schemas/README.md` and the knowledge collections.
+1. Add the core as `wiki/aad.md` and its parts under `wiki/aad/`, and install the record schemas under `wiki/schemas/`. Reuse equivalent project locations where appropriate, updating all links consistently. Record the adopted upstream revision and configure edit-protection controls where available.
+2. Create `AGENTS.md` (template in [§9](wiki/aad/adoption.md#9-agent-entry-point)) and `wiki/README.md`, linking `wiki/schemas/README.md` and the knowledge collections.
 3. Document setup, checks, approvals, and completion rules in `wiki/engineering.md`.
 4. Define shared ID allocation for tasks and requirement contracts.
 5. Name the accepted baseline and the combined and task-only publication methods.
@@ -84,7 +87,7 @@ The adoption steps in [`aad.md` §13](aad.md#13-adoption):
 
 A template with unresolved placeholders does not establish conformance. The
 spec includes a minimal `engineering.md` outline and a table of
-[adoption decision cases](aad.md#adoption-decision-cases) to test your setup against.
+[adoption decision cases](wiki/aad/adoption.md#adoption-decision-cases) to test your setup against.
 
 ## The method in brief
 
@@ -121,6 +124,7 @@ project/
 └── wiki/
     ├── README.md               # main knowledge index
     ├── aad.md                  # accepted working process (upstream reference; the only versioned doc)
+    ├── aad/                    # its parts, each read before its activity
     ├── schemas/                # upstream record-structure schemas + collection index
     │   ├── README.md
     │   ├── task.schema.md
@@ -143,7 +147,7 @@ define record structure ([`task.schema.md`](wiki/schemas/task.schema.md),
 [`exploration.schema.md`](wiki/schemas/exploration.schema.md),
 [`decision.schema.md`](wiki/schemas/decision.schema.md)), while [`aad.md`](aad.md)
 and `wiki/engineering.md` govern lifecycle, approvals, and publication. In an
-adopting repository, `wiki/aad.md` and `wiki/schemas/` are read-only upstream
+adopting repository, `wiki/aad.md`, `wiki/aad/`, and `wiki/schemas/` are read-only upstream
 references; record local procedures, checklists, and policies in
 `wiki/engineering.md` or linked project documents. A written rule or Markdown
 schema does not enforce itself.
@@ -188,7 +192,7 @@ a Markdown body for people:
 ---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.5.0
+aad_version: 2.6.0
 ---
 
 ## Goal
@@ -273,20 +277,23 @@ headings). Different agents can do different activities in the same task. Before
 each push, do an **audit**: compare against the latest baseline, find stale
 guidance, and record evidence and omitted checks. A project can select its checks
 by the changed paths, within the limits in
-[§6](aad.md#check-selection-by-changed-paths).
+[publication checks](wiki/aad/publication.md#check-selection-by-changed-paths).
 
 ### Startup and guide reading
 
 Each worker starts from `AGENTS.md`, fetches the accepted baseline, and
 establishes which guide revision it read earlier. Targeted schema loading
-improves record creation and checks, but does not waive full-guide startup
-reading:
+improves record creation and checks, but does not waive these reading rules.
+
+The guide has a core, `aad.md`, that each worker reads in full, and parts in
+`wiki/aad/`, each read in full before its activity. The Working Reference names
+the part for each activity.
 
 | Known baseline vs current guide | Required reading |
 |---|---|
-| Unknown or uncertain | Full guide |
-| Major or minor changed | Full guide |
-| Only patch changed | Complete diff (full guide if diff unavailable) |
+| Unknown or uncertain | Full core, and each part before its activity |
+| Major or minor changed | The same |
+| Only patch changed | Complete diff of the core and the needed parts (in full if a diff is unavailable) |
 | Same version, different content | That diff |
 
 `AGENTS.md` names the **startup reading set**: the documents, and the sections
@@ -333,13 +340,14 @@ Requirements: Node.js 22 or later.
 ```sh
 npm ci
 npm run serve        # build, then serve public/ at http://localhost:8080
-npm run check        # version consistency + biome + tsc --noEmit
+npm run check        # versions, core and parts, biome, tsc --noEmit
 npm run format       # apply biome fixes and formatting
-npm run build        # tsc → public/js, copy aad.md and wiki/schemas/ → public/, verify samples
+npm run build        # tsc → public/js, copy aad.md, wiki/aad/, and wiki/schemas/ → public/, verify samples
 ```
 
 ```text
-aad.md                    # the spec (accepted source)
+aad.md                    # the core of the spec (accepted source)
+wiki/aad/                 # the parts of the spec, each read before its activity
 wiki/schemas/             # record schemas: README, task, exploration, decision
 public/                   # static site: index.html, styles.css, favicon.svg
 src/
@@ -352,7 +360,7 @@ src/
   dom.ts                  # small DOM helpers (no innerHTML)
   main.ts                 # page wiring
 scripts/
-  build.js  check-version.js  check-samples.js  serve.js
+  build.js  check-version.js  check-guide.js  check-samples.js  serve.js
 .github/workflows/pages.yml  # check, build, deploy to GitHub Pages
 ```
 
@@ -374,4 +382,4 @@ the tag matches the spec version.
    ```
 
 The version number does not approve a change. Spec changes follow the review
-rules in [`aad.md` §8](aad.md#8-guide-version-and-document-changes).
+rules in [`adoption.md` §8](wiki/aad/adoption.md#8-guide-version-and-document-changes).

@@ -38,7 +38,7 @@ interface Spec {
     | undefined;
 }
 
-let guideVersion = "2.5.0";
+let guideVersion = "2.6.0";
 
 // ── spec ─────────────────────────────────────────────────────────────────────
 
@@ -108,8 +108,9 @@ async function loadSpec(): Promise<void> {
 function renderVersion(): void {
   for (const el of document.querySelectorAll("[data-version]")) el.textContent = `v${guideVersion}`;
   $("#adopt-cmd").textContent = [
-    "mkdir -p wiki/schemas wiki/tasks",
+    "mkdir -p wiki/aad wiki/schemas wiki/tasks",
     `curl -fsSL https://raw.githubusercontent.com/${REPO}/v${guideVersion}/aad.md -o wiki/aad.md`,
+    `for f in requirements.md publication.md activities.md checkpoint.md adoption.md; do curl -fsSL "https://raw.githubusercontent.com/${REPO}/v${guideVersion}/wiki/aad/$f" -o "wiki/aad/$f"; done`,
     `for f in README.md task.schema.md exploration.schema.md decision.schema.md; do curl -fsSL "https://raw.githubusercontent.com/${REPO}/v${guideVersion}/wiki/schemas/$f" -o "wiki/schemas/$f"; done`,
   ].join(" && \\\n  ");
   $("#adopt-prompt").textContent = adoptPrompt(REPO, guideVersion);
@@ -657,8 +658,8 @@ const reading = {
       diffAvailable: $<HTMLInputElement>("[data-read-diff]").checked,
     });
     const label = {
-      full: "read full guide",
-      diff: "read guide diff",
+      full: "read full core",
+      diff: "read core diff",
       "content-diff": "read content diff",
       none: "no re-read",
     };
