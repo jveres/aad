@@ -1,5 +1,5 @@
 ---
-version: 2.4.0
+version: 2.5.0
 ---
 
 # AAD: Agent-Assisted Development
@@ -281,6 +281,27 @@ Agents can use native tools for private notes, detailed plans, and memory.
 Treat remembered project facts as hints. Before you act on an important fact, compare it with the current project sources.
 
 Keep private exploration local. Publish the findings that other workers need. Include evidence and clearly marked assumptions.
+
+### Startup Reading Set
+
+The startup reading set is the guidance that each worker reads at work start,
+before it selects the detail that its work needs. Each new session pays the
+cost of this set again. `AGENTS.md` names the set. Apply these rules:
+
+1. For a long document, name the sections that each worker needs. State how to
+   find the other sections. A worker reads another section when the work touches
+   its subject.
+2. Keep reference material that workers search, such as file inventories,
+   generated lists, and logs, in files of its own. State that workers search
+   these files and do not read them from start to end.
+3. Set a size budget for the set in engineering guidance. Name the documents
+   that it counts and the command that measures them. Where tools permit, check
+   the budget in the project's existing check command.
+4. If the set exceeds its budget, reduce it, or record why no safe reduction is
+   available. A [project checkpoint](#project-checkpoint) is one way to reduce it.
+
+A named section does not waive [Read Current Guidance](#read-current-guidance)
+or a rule in a section that the worker did not read.
 
 ## 5. Tasks
 
@@ -875,6 +896,29 @@ goal changes or completion. In-progress work can be pushed for review with
 explicit findings; do not claim a clean audit or completion while relevant
 findings remain. Obey the limits in [Task Publication](#task-publication).
 
+### Check Selection by Changed Paths
+
+A project can omit a check for a change when no file in that change can affect
+the result of the check. For example, a change to records only does not need a
+build. This selection is optional. If a project uses it, engineering guidance
+names the paths of each check profile and the checks that the profile omits.
+Apply these rules:
+
+1. Select by what reads a file, not by its format. A Markdown file that a build
+   or a test reads is not a record for this purpose.
+2. Compare the complete change to be published, not only its last commit.
+   Include the old and the new path of a rename.
+3. Do all checks when a changed path is outside the named paths, or when the
+   earlier revision is unknown or not available.
+4. Do not omit a check that this guide requires for the changed files, such as
+   [Required Task-Change Validation](#required-task-change-validation) or the
+   requirement ID and reference checks.
+5. Do not let a change with fewer checks cancel or replace the pending checks of
+   an earlier change.
+
+Report the omitted checks with the result. The selection does not change a
+required review or approval.
+
 ### Review
 
 Review assesses a result against the task goal and the project rules.
@@ -1230,7 +1274,8 @@ At work start or resume:
    steps under [Taskless Exploration](#taskless-exploration).
 6. If the task records a newer version than the shared guide, read the full
    current guide and record the conflict in the task's `State`.
-7. Read the current shared documents relevant to the work.
+7. Read the [startup reading set](#startup-reading-set) that `AGENTS.md` names,
+   and the other current shared documents relevant to the work.
 8. When publishing a task update, record the applicable guide version that you
    read and used. Reading guidance alone does not require a task update.
 
@@ -1271,7 +1316,9 @@ Adapt this template to the paths of the project:
 1. Do the startup process in `wiki/aad.md`.
 2. Use its [Working Reference](wiki/aad.md#working-reference) to find the
    applicable activity and publication rules.
-3. Examine the relevant code, tests, and evidence.
+3. Read the startup reading set: <documents, and the named sections of long
+   documents>. Read other sections when the work touches their subject.
+4. Examine the relevant code, tests, and evidence.
 
 ## Sources
 
@@ -1452,7 +1499,8 @@ A template with unresolved placeholders does not establish conformance.
 - Authorized bypasses: <mechanisms and limits, or none>
 
 ## Verification and operation
-- Setup and check profiles: <task-only, docs, requirement ID/reference checks, implementation, checkpoint>
+- Startup reading set: <documents counted, size budget, and measurement command>
+- Setup and check profiles: <task-only, docs, requirement ID/reference checks, implementation, checkpoint; paths and omitted checks of each profile selected by path>
 - Checkpoint assessment: <triggers, measurements, IDs, and recovery commands>
 - Sensitive actions: <approval rules and access limits>
 - Approved skills: <source, revision, scope, and setup>
@@ -1513,25 +1561,25 @@ Test against current shared state with identifiable candidate revisions.
 | Project adds a local procedure or audit checklist | Record it in `wiki/engineering.md` or a linked project guide; reject local edits to `wiki/aad.md` |
 | Implementation introduces a significant design choice or alters module boundaries | Record proposed boundaries, interfaces, or a `proposed` ADR and get required review before writing code |
 | Change modifies accepted requirement files without editing `wiki/tasks/` | Run required requirement ID and reference checks and semantic review |
+| Startup reading set exceeds its budget | Reduce the set, or record why no safe reduction is available; do not waive the guide reading rules |
+| Change touches only paths of a records-only check profile | Run that profile's checks, including required task and requirement checks; report the omitted checks |
+| Change mixes record paths with any other path, or its earlier revision is unavailable | Run all checks |
 
 Add documents and tools when repeated work shows a need.
 
 ## Latest Change
 
-2.4.0
+2.5.0
 
-- Require upstream-reference protection in adopting repositories: keep
-  `wiki/aad.md` and `wiki/schemas/` read-only for local project rules, record
-  project procedures and checklists in `wiki/engineering.md`, and update
-  `AGENTS.md`, Section 8, and the adoption checklist and decision cases.
-- Move significant design choices (`proposed` ADRs) and risk-scaled interface
-  and module-boundary proposals before coding in `Implementation`.
-- Clarify that requirement ID, reference, and semantic-review checks trigger on
-  accepted requirement changes even when no files under `wiki/tasks/` change.
-- Align `wiki/proposals/` scope with behavior proposals, complete the minimal
-  `engineering.md` outline with missing required placeholders (exploration
-  directory, task retrieval, routine delay, same-worker review, live tools,
-  design threshold, and upstream AAD pin), and normalize `AGENTS.md` path
-  formatting.
+- Define the startup reading set in Section 4: `AGENTS.md` names it, long
+  documents are read by named sections, reference material is searched in files
+  of its own, and engineering guidance sets a measured size budget. Update the
+  startup steps, the `AGENTS.md` template, and the `engineering.md` outline.
+- Permit check selection by changed paths in Section 6, with its limits: what
+  reads a file decides, the complete change counts, all checks run when in
+  doubt, and required task and requirement checks always run.
+- Add decision cases for both.
 
 No record format, lifecycle, approval authority, or publication rule changed.
+The full-guide reading rules are unchanged. On adoption, name the startup
+reading set and its budget. Check selection by changed paths is optional.

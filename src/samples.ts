@@ -49,7 +49,9 @@ export const SAMPLES: Readonly<Record<string, Sample>> = {
 1. Do the startup process in \`wiki/aad.md\`.
 2. Use its [Working Reference](wiki/aad.md#working-reference) to find the
    applicable activity and publication rules.
-3. Examine the relevant code, tests, and evidence.
+3. Read the startup reading set: <documents, and the named sections of long
+   documents>. Read other sections when the work touches their subject.
+4. Examine the relevant code, tests, and evidence.
 
 ## Sources
 
@@ -215,7 +217,7 @@ jobs:
 
 Start with [AGENTS.md](../AGENTS.md). Read this index and search existing sources before creating a knowledge document.
 
-- [Working process](aad.md): AAD 2.4.0 rules, lifecycle, approvals, and publication
+- [Working process](aad.md): AAD 2.5.0 rules, lifecycle, approvals, and publication
 - [Record schemas](schemas/README.md): task, exploration, and decision record structures
 - [Requirements](requirements.md) and [behavior details](requirements/): accepted behavior and quality targets
 - [Architecture](architecture.md): system boundaries and technology roles
@@ -229,7 +231,7 @@ Start with [AGENTS.md](../AGENTS.md). Read this index and search existing source
     file: "wiki/aad.md",
     fromSpec: false,
     text: `---
-version: 2.4.0
+version: 2.5.0
 ---
 
 # AAD: Agent-Assisted Development
@@ -243,7 +245,7 @@ version: 2.4.0
 …
 ## Latest Change
 
-2.4.0
+2.5.0
 `,
   },
   "schemas/": {
@@ -369,7 +371,7 @@ example values and body text below are illustrative (\`wiki/tasks/T-014.md\`):
 ---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.4.0
+aad_version: 2.5.0
 ---
 
 ## Goal
@@ -662,7 +664,8 @@ Reasons for these choices: [decisions](decisions/).
 - Authorized bypasses: <mechanisms and limits, or none>
 
 ## Verification and operation
-- Setup and check profiles: <task-only, docs, requirement ID/reference checks, implementation, checkpoint>
+- Startup reading set: <documents counted, size budget, and measurement command>
+- Setup and check profiles: <task-only, docs, requirement ID/reference checks, implementation, checkpoint; paths and omitted checks of each profile selected by path>
 - Checkpoint assessment: <triggers, measurements, IDs, and recovery commands>
 - Sensitive actions: <approval rules and access limits>
 - Approved skills: <source, revision, scope, and setup>
@@ -787,7 +790,7 @@ The originals stay outside Git. Records cite the IDs, not copies.
     text: `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.4.0
+aad_version: 2.5.0
 ---
 
 ## Goal

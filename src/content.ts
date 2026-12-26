@@ -307,7 +307,7 @@ export const STARTUP: readonly string[] = [
   "Establish which guide revision this worker previously read. If unknown, read the full guide.",
   "Inspect shared tasks in `review` and resolve acceptance before unrelated implementation.",
   "If the task records a newer version than the shared guide, read the full guide and record the conflict.",
-  "Read the current shared documents relevant to the work.",
+  "Read the startup reading set that `AGENTS.md` names, and the other current shared documents relevant to the work.",
   "When publishing a task update, record the guide version that you read and used.",
 ];
 
@@ -484,6 +484,18 @@ export const CASES: readonly (readonly [string, string])[] = [
     "Change modifies accepted requirement files without editing `wiki/tasks/`",
     "Run required requirement ID and reference checks and semantic review",
   ],
+  [
+    "Startup reading set exceeds its budget",
+    "Reduce the set, or record why no safe reduction is available; do not waive the guide reading rules",
+  ],
+  [
+    "Change touches only paths of a records-only check profile",
+    "Run that profile's checks, including required task and requirement checks; report the omitted checks",
+  ],
+  [
+    "Change mixes record paths with any other path, or its earlier revision is unavailable",
+    "Run all checks",
+  ],
 ];
 
 export const WORKING_REFERENCE: readonly (readonly [string, string, string, string])[] = [
@@ -534,7 +546,7 @@ export const WORKING_REFERENCE: readonly (readonly [string, string, string, stri
 export const SAMPLE_TASK = `---
 title: Add filtering to the payments table
 status: in_progress
-aad_version: 2.4.0
+aad_version: 2.5.0
 ---
 
 ## Goal
